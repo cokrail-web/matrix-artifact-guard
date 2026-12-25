@@ -1,0 +1,13 @@
+name: Synthetic dynamic example
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [debug, release]
+    steps:
+      - uses: actions/upload-artifact@v7
+        with:
+          name: output-${{ matrix.target }}
+          path: ${{ steps.build.outputs.path }}
