@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrix-artifact-guard"
+version = "0.1.0"
+description = "Offline static checks for potential GitHub Actions artifact name collisions"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["PyYAML==6.0.3"]
+
+[project.scripts]
+matrix-artifact-guard = "matrix_artifact_guard.cli:main"
+
+[tool.setuptools]
+packages = ["matrix_artifact_guard"]
